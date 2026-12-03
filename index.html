@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังสื่อการสอนวิทยาการคำนวณ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef3fb;
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --blue-light: #dbeafe;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.94;
+      font-size: 1.04rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grade-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .grade-badge.teal {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+    }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .lesson-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      transform: translateY(-2px);
+    }
+
+    .lesson-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .date-tag {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .lesson-title {
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: #0f172a;
+    }
+
+    .lesson-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    .open-pill {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .open-pill.teal {
+      background: var(--teal);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>คลังสื่อการสอนวิทยาการคำนวณ</h1>
+    <p>รวมบทเรียนเชิงโต้ตอบและกิจกรรมฝึกทักษะแยกตามระดับชั้น</p>
+  </header>
+
+  <main>
+    <!-- ป.6 -->
+    <section class="card">
+      <span class="grade-badge">ระดับประถมศึกษา</span>
+      <h2>ชั้นประถมศึกษาปีที่ 6</h2>
+      <div class="lesson-list">
+        <a class="lesson-item" href="week2_k6.html">
+          <div class="lesson-info">
+            <span class="date-tag">26 พ.ย. 2569</span>
+            <span class="lesson-title">สัปดาห์ที่ 2 ตัวชี้ตำแหน่ง รายการ และข้อความ</span>
+            <div class="lesson-desc">เรียนรู้ตัวชี้ตำแหน่งเริ่มต้นที่ศูนย์ การแก้ไขค่าในรายการ ข้อจำกัดของข้อความ และเกมฝึกทักษะ</div>
+          </div>
+          <span class="open-pill">เปิดบทเรียน</span>
+        </a>
+
+        <a class="lesson-item" href="week3_list_functions.html">
+          <div class="lesson-info">
+            <span class="date-tag">3 ธ.ค. 2569</span>
+            <span class="lesson-title">สัปดาห์ที่ 3 ฟังก์ชันพื้นฐานของรายการ</span>
+            <div class="lesson-desc">การใช้งาน min max sum sorted และ sorted แบบย้อนกลับกับข้อมูลเลขทศนิยมและข้อความ</div>
+          </div>
+          <span class="open-pill">เปิดบทเรียน</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ม.1-2 -->
+    <section class="card">
+      <span class="grade-badge teal">ระดับมัธยมศึกษา</span>
+      <h2>ชั้นมัธยมศึกษาปีที่ 1 และ 2</h2>
+      <div class="lesson-list">
+        <a class="lesson-item" href="week2_m1_m2.html">
+          <div class="lesson-info">
+            <span class="date-tag">26 พ.ย. 2569</span>
+            <span class="lesson-title">สัปดาห์ที่ 2 ตัวชี้ตำแหน่ง เงื่อนไข และการวนซ้ำ</span>
+            <div class="lesson-desc">ตัวชี้ตำแหน่งบวกและลบ การใช้ len การตัดสินใจด้วย if else และการวนซ้ำผ่านตัวชี้ตำแหน่ง</div>
+          </div>
+          <span class="open-pill teal">เปิดบทเรียน</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    สื่อการสอนวิทยาการคำนวณสำหรับนักเรียนระดับชั้น ป.6 และ ม.1 ถึง ม.2
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทเรียนเรื่องฟังก์ชันพื้นฐานของรายการ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef3fb;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    code, .code-font {
+      font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      opacity: 0.94;
+      font-size: 1.04rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-soft);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-tag.teal {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .section-tag.amber {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border-left: 5px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1rem 0;
+    }
+
+    .info-box.warning {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .interactive-panel {
+      background: #f8fafc;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      color: var(--primary-dark);
+    }
+
+    .slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .slot-box {
+      min-width: 118px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.75rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .slot-box.highlight {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .slot-box.highlight-max {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .slot-index {
+      display: inline-block;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .slot-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .slot-code {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-console {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    .code-console .kw { color: #93c5fd; }
+    .code-console .str { color: #86efac; }
+    .code-console .num { color: #fcd34d; }
+    .code-console .out { color: #f8fafc; font-weight: 700; }
+    .code-console .err { color: #fca5a5; font-weight: 700; }
+    .code-console .cmt { color: #94a3b8; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 0.52rem 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-soft:hover { background: #cbd5e1; }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--success-light); color: #166534; border: 1px solid #86efac; }
+    .feedback-banner.bad { background: var(--danger-light); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback-banner.info { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #93c5fd; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Colab Box */
+    .colab-box {
+      background: #fffdf5;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-top: 1.25rem;
+    }
+
+    .colab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .colab-title {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 1.02rem;
+    }
+
+    .colab-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover { background: #d97706; }
+    .btn-copy.copied { background: var(--success); }
+
+    .btn-colab-link {
+      text-decoration: none;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-colab-link:hover { background: #fde68a; }
+
+    .colab-code {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .colab-hint {
+      margin-top: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Game */
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-pills {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.35s ease;
+    }
+
+    .game-question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: #0f172a;
+    }
+
+    .game-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .game-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .game-summary .big-score {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ฟังก์ชันพื้นฐานของรายการ</h1>
+    <p>สื่อการสอนวิทยาการคำนวณเรื่อง <code>min</code> <code>max</code> <code>sum</code> <code>sorted</code> และ <code>sorted(..., reverse=True)</code></p>
+  </header>
+
+  <nav aria-label="เมนูหลัก">
+    <div class="nav-inner">
+      <a class="nav-btn" href="#sec-intro">1. รู้จักฟังก์ชันพื้นฐาน</a>
+      <a class="nav-btn" href="#sec-decimal">2. ตัวอย่างเลขทศนิยม</a>
+      <a class="nav-btn" href="#sec-string">3. ตัวอย่างข้อความ</a>
+      <a class="nav-btn" href="#sec-summary">4. สรุปการใช้งาน</a>
+      <a class="nav-btn" href="#sec-game">5. เกมฝึกทักษะ</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1 -->
+    <section id="sec-intro" class="card">
+      <span class="section-tag">บทที่ 1</span>
+      <h2>รู้จักฟังก์ชัน (Function) สำหรับจัดการรายการ (List)</h2>
+      <p>
+        ในภาษาไพทอน (Python) มีฟังก์ชันสำเร็จรูปที่ช่วยให้เราคำนวณและเรียงลำดับข้อมูลภายในรายการได้ทันที โดยไม่ต้องเขียนคำสั่งวนซ้ำเองทุกครั้ง ได้แก่
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>คำสั่ง</th>
+            <th>หน้าที่การทำงาน</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>min(x)</code></td>
+            <td>หาค่าน้อยที่สุดภายในรายการ <code>x</code></td>
+          </tr>
+          <tr>
+            <td><code>max(x)</code></td>
+            <td>หาค่ามากที่สุดภายในรายการ <code>x</code></td>
+          </tr>
+          <tr>
+            <td><code>sum(x)</code></td>
+            <td>หาผลรวมของตัวเลขทั้งหมดภายในรายการ <code>x</code></td>
+          </tr>
+          <tr>
+            <td><code>sorted(x)</code></td>
+            <td>สร้างรายการใหม่ที่เรียงลำดับจากน้อยไปมาก โดยไม่แก้ไขรายการเดิม</td>
+          </tr>
+          <tr>
+            <td><code>sorted(x, reverse=True)</code></td>
+            <td>สร้างรายการใหม่ที่เรียงลำดับจากมากไปน้อย โดยไม่แก้ไขรายการเดิม</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>ข้อสังเกตสำคัญ</strong> คำสั่ง <code>sorted</code> จะคืนค่ารายการใหม่ที่เรียงลำดับแล้วออกมาให้ใช้งาน แต่ข้อมูลในรายการต้นฉบับยังคงเรียงตามลำดับเดิมไม่เปลี่ยนแปลง
+      </div>
+    </section>
+
+    <!-- Section 2: Decimal Example -->
+    <section id="sec-decimal" class="card">
+      <span class="section-tag teal">บทที่ 2 ตัวอย่างชุดที่ 1</span>
+      <h2>การใช้งานกับรายการเลขทศนิยมที่มีค่าใกล้เคียงกัน</h2>
+      <p>
+        เมื่อข้อมูลเป็นตัวเลขทศนิยมที่มีค่าใกล้เคียงกัน เช่น คะแนนการแข่งขัน <code>scores = [9.82, 9.79, 9.85, 9.81]</code> การใช้ฟังก์ชันจะช่วยให้เปรียบเทียบและเรียงลำดับได้แม่นยำและรวดเร็ว
+      </p>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ทดลองกดเลือกคำสั่งด้านล่างเพื่อดูผลลัพธ์ของรายการเลขทศนิยม</div>
+        <div id="dec-slots" class="slots-row"></div>
+        <div class="controls-row">
+          <button class="btn btn-primary code-font" onclick="runDecCmd('min')">min(scores)</button>
+          <button class="btn btn-teal code-font" onclick="runDecCmd('max')">max(scores)</button>
+          <button class="btn btn-soft code-font" onclick="runDecCmd('sum')">sum(scores)</button>
+          <button class="btn btn-soft code-font" onclick="runDecCmd('sorted')">sorted(scores)</button>
+          <button class="btn btn-soft code-font" onclick="runDecCmd('sorted_rev')">sorted(scores, reverse=True)</button>
+        </div>
+        <div id="dec-console" class="code-console code-font"></div>
+        <div id="dec-feedback" class="feedback-banner"></div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบคำสั่งกับเลขทศนิยมในกูเกิลโคแล็บ (Google Colab)</div>
+          <div class="colab-actions">
+            <a class="btn-colab-link" href="https://colab.research.google.com/" target="_blank" rel="noopener">เปิดโคแล็บ</a>
+            <button class="btn-copy" onclick="copyColabCode('colab-1', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-1" class="colab-code code-font">scores = [9.82, 9.79, 9.85, 9.81]
+
+print("min =", min(scores))
+print("max =", max(scores))
+print("sum =", sum(scores))
+print("sorted =", sorted(scores))
+print("sorted reverse =", sorted(scores, reverse=True))
+print("รายการเดิม =", scores)</pre>
+        <div class="colab-hint">คำแนะนำ ลองเพิ่มเลขทศนิยมที่ใกล้เคียงกันอีก 1 ค่าเข้าไปในรายการ <code>scores</code> แล้วรันเพื่อดูผลลัพธ์ที่เปลี่ยนแปลง</div>
+      </div>
+    </section>
+
+    <!-- Section 3: String List Example -->
+    <section id="sec-string" class="card">
+      <span class="section-tag amber">บทที่ 3 ตัวอย่างชุดที่ 2</span>
+      <h2>ผลลัพธ์ของทุกคำสั่งเมื่อใช้กับรายการข้อความ</h2>
+      <p>
+        เมื่อข้อมูลภายในรายการเป็นข้อความ เช่น <code>words = ["banana", "apple", "cherry", "date"]</code> คำสั่งเปรียบเทียบและเรียงลำดับจะพิจารณาตามลำดับตัวอักษรภาษาอังกฤษจาก A ไป Z ดังผลลัพธ์ต่อไปนี้
+      </p>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ผลลัพธ์ของคำสั่งทั้งหมดบนรายการข้อความ <code>words = ["banana", "apple", "cherry", "date"]</code></div>
+        <div id="str-slots" class="slots-row"></div>
+        <div class="code-console code-font">
+          <div><span class="kw">words</span> = [<span class="str">"banana"</span>, <span class="str">"apple"</span>, <span class="str">"cherry"</span>, <span class="str">"date"</span>]</div>
+          <div style="margin-top:0.5rem;"><span class="kw">print</span>(min(words))</div>
+          <div class="out">ผลลัพธ์ 'apple'</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(max(words))</div>
+          <div class="out">ผลลัพธ์ 'date'</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sorted(words))</div>
+          <div class="out">ผลลัพธ์ ['apple', 'banana', 'cherry', 'date']</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sorted(words, reverse=True))</div>
+          <div class="out">ผลลัพธ์ ['date', 'cherry', 'banana', 'apple']</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sum(words))</div>
+          <div class="err">TypeError unsupported operand type(s) for + 'int' and 'str'</div>
+        </div>
+        <div class="info-box warning" style="margin-bottom:0;">
+          <strong>สาเหตุที่คำสั่ง <code>sum(words)</code> เกิดข้อผิดพลาด</strong> เนื่องจากคำสั่ง <code>sum</code> ออกแบบมาเพื่อบวกตัวเลขเข้าด้วยกันโดยเริ่มต้นจากเลขศูนย์ จึงไม่สามารถนำข้อความมาบวกเป็นผลรวมได้
+        </div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบทุกคำสั่งกับรายการข้อความในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-2', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-2" class="colab-code code-font">words = ["banana", "apple", "cherry", "date"]
+
+print("min =", min(words))
+print("max =", max(words))
+print("sorted =", sorted(words))
+print("sorted reverse =", sorted(words, reverse=True))
+
+# ลองลบเครื่องหมาย # ด้านล่างออกเพื่อสังเกตผลลัพธ์ของคำสั่ง sum กับข้อความ
+# print("sum =", sum(words))</pre>
+        <div class="colab-hint">คำแนะนำ เมื่อรันผลลัพธ์ปกติเรียบร้อยแล้ว ลองลบเครื่องหมาย # หน้าคำสั่ง <code>sum(words)</code> เพื่อตรวจสอบข้อผิดพลาดชนิดข้อมูล (TypeError)</div>
+      </div>
+    </section>
+
+    <!-- Section 4: Summary Table -->
+    <section id="sec-summary" class="card">
+      <span class="section-tag">บทที่ 4</span>
+      <h2>สรุปผลการใช้งานฟังก์ชันกับข้อมูลทั้งสองแบบ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ฟังก์ชัน</th>
+            <th>รายการตัวเลขทศนิยม</th>
+            <th>รายการข้อความ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>min(x)</code></td>
+            <td>ได้ค่าตัวเลขที่น้อยที่สุด</td>
+            <td>ได้ข้อความที่มาก่อนตามลำดับตัวอักษร</td>
+          </tr>
+          <tr>
+            <td><code>max(x)</code></td>
+            <td>ได้ค่าตัวเลขที่มากที่สุด</td>
+            <td>ได้ข้อความที่มาหลังสุดตามลำดับตัวอักษร</td>
+          </tr>
+          <tr>
+            <td><code>sum(x)</code></td>
+            <td>ได้ผลรวมของตัวเลขทั้งหมด</td>
+            <td>เกิดข้อผิดพลาดชนิดข้อมูล</td>
+          </tr>
+          <tr>
+            <td><code>sorted(x)</code></td>
+            <td>เรียงจากค่าน้อยไปมาก</td>
+            <td>เรียงตามตัวอักษร A ไป Z</td>
+          </tr>
+          <tr>
+            <td><code>sorted(x, reverse=True)</code></td>
+            <td>เรียงจากค่ามากไปน้อย</td>
+            <td>เรียงตามตัวอักษร Z ไป A</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 5: Interactive Game -->
+    <section id="sec-game" class="card">
+      <span class="section-tag teal">กิจกรรมสรุปบทเรียน</span>
+      <h2>เกมทายผลลัพธ์ฟังก์ชันของรายการ</h2>
+      <p>ตอบคำถามจำนวน 8 ข้อ เพื่อทบทวนการใช้งานฟังก์ชันทั้ง 5 คำสั่งกับรายการตัวเลขทศนิยมและรายการข้อความ</p>
+
+      <div class="interactive-panel">
+        <div class="game-header">
+          <div class="score-pills">
+            <span class="pill" id="q-counter">ข้อที่ 1 จาก 8</span>
+            <span class="pill" id="score-pill">คะแนน 0</span>
+            <span class="pill" id="streak-pill">ตอบถูกต่อเนื่อง 0</span>
+          </div>
+          <button class="btn btn-soft" onclick="startGame()">เริ่มเกมใหม่</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="game-progress"></div>
+        </div>
+
+        <div id="game-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    สื่อการสอนวิทยาการคำนวณเรื่องฟังก์ชันพื้นฐานของรายการ
+  </footer>
+
+  <script>
+    // ---------- Section 2: Decimal List Interactive ----------
+    const decScores = [9.82, 9.79, 9.85, 9.81];
+
+    function renderDecSlots(mode) {
+      const container = document.getElementById("dec-slots");
+      container.innerHTML = "";
+      decScores.forEach((val, idx) => {
+        const box = document.createElement("div");
+        let cls = "slot-box";
+        if (mode === "min" && val === 9.79) cls += " highlight";
+        if (mode === "max" && val === 9.85) cls += " highlight-max";
+        if (mode === "sum") cls += " highlight";
+        box.className = cls;
+        box.innerHTML = `
+          <div class="slot-index">ตำแหน่ง ${idx}</div>
+          <div class="slot-val code-font">${val}</div>
+          <div class="slot-code code-font">scores[${idx}]</div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function runDecCmd(cmd) {
+      renderDecSlots(cmd);
+      const con = document.getElementById("dec-console");
+      const fb = document.getElementById("dec-feedback");
+      const baseLine = `<div><span class="kw">scores</span> = [<span class="num">9.82</span>, <span class="num">9.79</span>, <span class="num">9.85</span>, <span class="num">9.81</span>]</div>`;
+
+      if (cmd === "min") {
+        con.innerHTML = baseLine +
+          `<div><span class="kw">print</span>(min(scores))</div>` +
+          `<div class="out">ผลลัพธ์ 9.79</div>`;
+        fb.className = "feedback-banner show info";
+        fb.textContent = "คำสั่ง min ค้นหาค่าที่น้อยที่สุดในรายการ ซึ่งคือ 9.79 ที่ตำแหน่ง 1";
+      } else if (cmd === "max") {
+        con.innerHTML = baseLine +
+          `<div><span class="kw">print</span>(max(scores))</div>` +
+          `<div class="out">ผลลัพธ์ 9.85</div>`;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = "คำสั่ง max ค้นหาค่าที่มากที่สุดในรายการ ซึ่งคือ 9.85 ที่ตำแหน่ง 2";
+      } else if (cmd === "sum") {
+        con.innerHTML = baseLine +
+          `<div><span class="kw">print</span>(sum(scores))</div>` +
+          `<div class="out">ผลลัพธ์ 39.27</div>`;
+        fb.className = "feedback-banner show info";
+        fb.textContent = "คำสั่ง sum นำทศนิยมทุกตัวมาบวกรวมกันได้ 39.27";
+      } else if (cmd === "sorted") {
+        con.innerHTML = baseLine +
+          `<div><span class="kw">print</span>(sorted(scores))</div>` +
+          `<div class="out">ผลลัพธ์ [9.79, 9.81, 9.82, 9.85]</div>` +
+          `<div class="cmt"># ค่าใน scores เดิมยังคงเป็น [9.82, 9.79, 9.85, 9.81]</div>`;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = "คำสั่ง sorted สร้างรายการใหม่ที่เรียงจากน้อยไปมาก โดยไม่เปลี่ยนลำดับเดิมของ scores";
+      } else if (cmd === "sorted_rev") {
+        con.innerHTML = baseLine +
+          `<div><span class="kw">print</span>(sorted(scores, reverse=True))</div>` +
+          `<div class="out">ผลลัพธ์ [9.85, 9.82, 9.81, 9.79]</div>` +
+          `<div class="cmt"># ค่าใน scores เดิมยังคงเป็น [9.82, 9.79, 9.85, 9.81]</div>`;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = "เมื่อเพิ่ม reverse=True คำสั่ง sorted จะเรียงลำดับจากมากไปน้อย";
+      }
+    }
+
+    // ---------- Section 3: String Slots ----------
+    const strWords = ["banana", "apple", "cherry", "date"];
+    function renderStrSlots() {
+      const container = document.getElementById("str-slots");
+      container.innerHTML = "";
+      strWords.forEach((val, idx) => {
+        const box = document.createElement("div");
+        box.className = "slot-box";
+        box.innerHTML = `
+          <div class="slot-index">ตำแหน่ง ${idx}</div>
+          <div class="slot-val code-font">"${val}"</div>
+          <div class="slot-code code-font">words[${idx}]</div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    // ---------- Section 5: Interactive Game ----------
+    const questions = [
+      {
+        prompt: "กำหนดให้ nums = [3.45, 3.41, 3.49, 3.44] ผลลัพธ์ของ min(nums) คือข้อใด",
+        code: "nums = [3.45, 3.41, 3.49, 3.44]\nprint(min(nums))",
+        options: ["3.45", "3.41", "3.49", "3.44"],
+        answer: 1,
+        explain: "ค่าที่น้อยที่สุดในรายการทศนิยมชุดนี้คือ 3.41"
+      },
+      {
+        prompt: "กำหนดให้ nums = [3.45, 3.41, 3.49, 3.44] ผลลัพธ์ของ max(nums) คือข้อใด",
+        code: "nums = [3.45, 3.41, 3.49, 3.44]\nprint(max(nums))",
+        options: ["3.45", "3.41", "3.49", "3.44"],
+        answer: 2,
+        explain: "ค่าที่มากที่สุดในรายการทศนิยมชุดนี้คือ 3.49"
+      },
+      {
+        prompt: "กำหนดให้ weights = [1.25, 1.35, 1.40] ผลลัพธ์ของ sum(weights) คือข้อใด",
+        code: "weights = [1.25, 1.35, 1.40]\nprint(sum(weights))",
+        options: ["3.90", "4.0", "2.65", "1.40"],
+        answer: 1,
+        explain: "1.25 + 1.35 + 1.40 เท่ากับ 4.0"
+      },
+      {
+        prompt: "ผลลัพธ์ของ sorted([5.12, 5.08, 5.15]) คือข้อใด",
+        code: "print(sorted([5.12, 5.08, 5.15]))",
+        options: [
+          "[5.15, 5.12, 5.08]",
+          "[5.08, 5.12, 5.15]",
+          "[5.12, 5.08, 5.15]",
+          "5.08"
+        ],
+        answer: 1,
+        explain: "คำสั่ง sorted โดยไม่ใส่ reverse=True จะเรียงจากค่าน้อยไปมาก"
+      },
+      {
+        prompt: "เมื่อรันคำสั่งต่อไปนี้ ค่าของ nums ในบรรทัดสุดท้ายคือข้อใด",
+        code: "nums = [2.5, 2.1, 2.9]\nres = sorted(nums, reverse=True)\nprint(nums)",
+        options: [
+          "[2.9, 2.5, 2.1]",
+          "[2.1, 2.5, 2.9]",
+          "[2.5, 2.1, 2.9]",
+          "เกิดข้อผิดพลาด"
+        ],
+        answer: 2,
+        explain: "คำสั่ง sorted ไม่แก้ไขรายการต้นฉบับ ดังนั้น nums ยังคงเป็น [2.5, 2.1, 2.9]"
+      },
+      {
+        prompt: "กำหนดให้ pets = [\"dog\", \"cat\", \"ant\"] ผลลัพธ์ของ min(pets) คือข้อใด",
+        code: "pets = [\"dog\", \"cat\", \"ant\"]\nprint(min(pets))",
+        options: ["\"dog\"", "\"cat\"", "\"ant\"", "เกิดข้อผิดพลาด"],
+        answer: 2,
+        explain: "เมื่อเรียงตามตัวอักษร A ไป Z คำว่า \"ant\" มาก่อนจึงมีค่าน้อยที่สุด"
+      },
+      {
+        prompt: "กำหนดให้ pets = [\"dog\", \"cat\", \"ant\"] ผลลัพธ์ของ sorted(pets, reverse=True) คือข้อใด",
+        code: "pets = [\"dog\", \"cat\", \"ant\"]\nprint(sorted(pets, reverse=True))",
+        options: [
+          "[\"ant\", \"cat\", \"dog\"]",
+          "[\"dog\", \"cat\", \"ant\"]",
+          "[\"cat\", \"dog\", \"ant\"]",
+          "[\"dog\", \"ant\", \"cat\"]"
+        ],
+        answer: 1,
+        explain: "reverse=True จะเรียงจาก Z ไป A จึงได้ [\"dog\", \"cat\", \"ant\"]"
+      },
+      {
+        prompt: "เมื่อสั่ง sum([\"a\", \"b\", \"c\"]) จะเกิดผลลัพธ์ใด",
+        code: "letters = [\"a\", \"b\", \"c\"]\nprint(sum(letters))",
+        options: [
+          "\"abc\"",
+          "3",
+          "เกิดข้อผิดพลาดชนิดข้อมูล (TypeError)",
+          "\"a\""
+        ],
+        answer: 2,
+        explain: "คำสั่ง sum ใช้หาผลรวมของตัวเลขเท่านั้น ไม่สามารถใช้กับรายการข้อความได้"
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    function startGame() {
+      qIndex = 0;
+      score = 0;
+      streak = 0;
+      answered = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      document.getElementById("q-counter").textContent = `ข้อที่ ${Math.min(qIndex + 1, questions.length)} จาก ${questions.length}`;
+      document.getElementById("score-pill").textContent = `คะแนน ${score}`;
+      document.getElementById("streak-pill").textContent = `ตอบถูกต่อเนื่อง ${streak}`;
+      document.getElementById("game-progress").style.width = `${(qIndex / questions.length) * 100}%`;
+
+      const body = document.getElementById("game-body");
+      if (qIndex >= questions.length) {
+        document.getElementById("q-counter").textContent = "จบเกมแล้ว";
+        document.getElementById("game-progress").style.width = "100%";
+        let msg = "แนะนำให้ทบทวนบทที่ 2 และ 3 แล้วลองเล่นอีกครั้ง";
+        if (score === questions.length) msg = "ยอดเยี่ยม ตอบถูกครบทุกข้อ";
+        else if (score >= 6) msg = "ทำได้ดีมาก เข้าใจการทำงานของฟังก์ชันทั้ง 5 คำสั่งอย่างชัดเจน";
+        body.innerHTML = `
+          <div class="game-summary">
+            <h3>สรุปผลคะแนน</h3>
+            <div class="big-score">${score} / ${questions.length}</div>
+            <p>${msg}</p>
+            <div class="controls-row">
+              <button class="btn btn-primary" onclick="startGame()">เล่นอีกครั้ง</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = questions[qIndex];
+      const optionsHtml = q.options.map((opt, idx) =>
+        `<button class="option-btn code-font" id="opt-${idx}" onclick="checkAnswer(${idx})">${opt}</button>`
+      ).join("");
+
+      body.innerHTML = `
+        <div class="game-question">${q.prompt}</div>
+        <pre class="code-console code-font" style="margin-top:0;">${q.code}</pre>
+        <div class="game-options">${optionsHtml}</div>
+        <div id="game-feedback" class="feedback-banner"></div>
+        <div class="controls-row" id="next-btn-wrap" style="display:none;">
+          <button class="btn btn-primary" onclick="nextQuestion()">ข้อถัดไป</button>
+        </div>
+      `;
+    }
+
+    function checkAnswer(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = questions[qIndex];
+      const fb = document.getElementById("game-feedback");
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === chosen) btn.classList.add("wrong");
+      });
+
+      if (chosen === q.answer) {
+        score += 1;
+        streak += 1;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = `ถูกต้อง ${q.explain}`;
+      } else {
+        streak = 0;
+        fb.className = "feedback-banner show bad";
+        fb.textContent = `ยังไม่ถูกต้อง ${q.explain}`;
+      }
+
+      document.getElementById("score-pill").textContent = `คะแนน ${score}`;
+      document.getElementById("streak-pill").textContent = `ตอบถูกต่อเนื่อง ${streak}`;
+      document.getElementById("next-btn-wrap").style.display = "flex";
+    }
+
+    function nextQuestion() {
+      qIndex += 1;
+      answered = false;
+      renderQuestion();
+    }
+
+    // ---------- Copy Code Helper ----------
+    function copyColabCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).textContent;
+      const onSuccess = () => {
+        const original = btn.textContent;
+        btn.textContent = "คัดลอกแล้ว ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(onSuccess).catch(() => fallbackCopy(codeText, onSuccess));
+      } else {
+        fallbackCopy(codeText, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } finally {
+        document.body.removeChild(area);
+      }
+    }
+
+    // Initialize
+    runDecCmd("min");
+    renderStrSlots();
+    startGame();
+  </script>
+</body>
+</html>
