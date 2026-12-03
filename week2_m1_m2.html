@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>บทเรียนตัวชี้ตำแหน่ง รายการ ข้อความ เงื่อนไข และการวนซ้ำ (ม.1 และ ม.2)</title>
+  <title>บทเรียนตัวชี้ตำแหน่ง ลิสต์ ข้อความ เงื่อนไข และการวนซ้ำ (ม.1 และ ม.2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -531,14 +531,14 @@
 <body>
 
   <header>
-    <h1>ตัวชี้ตำแหน่ง รายการ ข้อความ เงื่อนไข และการวนซ้ำ</h1>
+    <h1>ตัวชี้ตำแหน่ง ลิสต์ ข้อความ เงื่อนไข และการวนซ้ำ</h1>
     <p>สื่อการสอนวิทยาการคำนวณระดับชั้นมัธยมศึกษาปีที่ 1 และ 2 สำหรับคาบเรียน 2 ชั่วโมง</p>
   </header>
 
   <nav aria-label="เมนูหลัก">
     <div class="nav-inner">
       <a class="nav-btn" href="#sec-index">1. ตัวชี้ตำแหน่งบวกและลบ</a>
-      <a class="nav-btn" href="#sec-list-if">2. รายการกับเงื่อนไข</a>
+      <a class="nav-btn" href="#sec-list-if">2. ลิสต์กับเงื่อนไข</a>
       <a class="nav-btn" href="#sec-string">3. ข้อความแก้ไม่ได้</a>
       <a class="nav-btn" href="#sec-loop">4. วนซ้ำผ่านตัวชี้ตำแหน่ง</a>
       <a class="nav-btn" href="#sec-game">5. เกมภารกิจตรรกะ</a>
@@ -551,11 +551,11 @@
       <span class="section-tag">ชั่วโมงที่ 1 บทที่ 1</span>
       <h2>ตัวชี้ตำแหน่ง (Index) แบบบวกและแบบลบ</h2>
       <p>
-        ในภาษาไพทอน (Python) การเข้าถึงข้อมูลภายในรายการ (List) สามารถระบุตำแหน่งได้สองทิศทาง คือ <strong>ตัวชี้ตำแหน่งบวก</strong> ซึ่งนับจากซ้ายไปขวาโดยเริ่มที่ <code>0</code> และ <strong>ตัวชี้ตำแหน่งลบ</strong> ซึ่งนับจากขวาไปซ้ายโดยเริ่มที่ <code>-1</code> เพื่อความสะดวกในการดึงข้อมูลตัวท้ายสุดโดยไม่ต้องนับจำนวนสมาชิกทั้งหมดก่อน
+        ในภาษาไพทอน (Python) การเข้าถึงข้อมูลภายในลิสต์ (List) สามารถระบุตำแหน่งได้สองทิศทาง คือ <strong>ตัวชี้ตำแหน่งบวก</strong> ซึ่งนับจากซ้ายไปขวาโดยเริ่มที่ <code>0</code> และ <strong>ตัวชี้ตำแหน่งลบ</strong> ซึ่งนับจากขวาไปซ้ายโดยเริ่มที่ <code>-1</code> เพื่อความสะดวกในการดึงข้อมูลตัวท้ายสุดโดยไม่ต้องนับจำนวนสมาชิกทั้งหมดก่อน
       </p>
       <div class="info-box">
         <strong>การอ้างอิงตำแหน่งด้วย <code>len(scores)</code></strong>
-        <br />คำสั่ง <code>len(scores)</code> ใช้หาจำนวนสมาชิกในรายการ (ในตัวอย่างนี้มี 4 ตัว) จึงสามารถเขียนอ้างอิงตำแหน่งสำคัญได้ดังนี้
+        <br />คำสั่ง <code>len(scores)</code> ใช้หาจำนวนสมาชิกในลิสต์ (ในตัวอย่างนี้มี 4 ตัว) จึงสามารถเขียนอ้างอิงตำแหน่งสำคัญได้ดังนี้
         <br />1. ตำแหน่งสุดท้าย เขียนได้ทั้ง <code>scores[-1]</code> และ <code>scores[len(scores) - 1]</code> (เท่ากับ <code>scores[3]</code>)
         <br />2. ตำแหน่งแรก เขียนได้ทั้ง <code>scores[0]</code> และ <code>scores[-len(scores)]</code> (เท่ากับ <code>scores[-4]</code>)
       </div>
@@ -593,16 +593,16 @@ print("ตัวแรกคือ", scores[0])
 print("ตัวสุดท้ายคือ", scores[-1])
 print("ตัวสุดท้ายด้วย len()-1 คือ", scores[len(scores) - 1])
 print("ตัวแรกด้วย -len() คือ", scores[-len(scores)])</pre>
-        <div class="colab-hint">คำแนะนำ ลองเพิ่มคะแนนอีก 1 ตัวต่อท้ายรายการ แล้วสังเกตว่า <code>scores[-1]</code> และ <code>scores[len(scores) - 1]</code> ยังคงชี้ไปยังตัวสุดท้ายได้ถูกต้อง</div>
+        <div class="colab-hint">คำแนะนำ ลองเพิ่มคะแนนอีก 1 ตัวต่อท้ายลิสต์ แล้วสังเกตว่า <code>scores[-1]</code> และ <code>scores[len(scores) - 1]</code> ยังคงชี้ไปยังตัวสุดท้ายได้ถูกต้อง</div>
       </div>
     </section>
 
     <!-- Section 2 -->
     <section id="sec-list-if" class="card">
       <span class="section-tag teal">ชั่วโมงที่ 1 บทที่ 2</span>
-      <h2>การใช้รายการร่วมกับเงื่อนไข <code>if</code> และ <code>else</code></h2>
+      <h2>การใช้ลิสต์ร่วมกับเงื่อนไข <code>if</code> และ <code>else</code></h2>
       <p>
-        เมื่อนำตัวชี้ตำแหน่งมาใช้ร่วมกับคำสั่งเงื่อนไขจากสัปดาห์ที่ผ่านมา เราสามารถตรวจสอบข้อมูลในช่องที่ระบุแล้วตัดสินใจแก้ไขค่าได้ทันที เนื่องจากรายการเป็นข้อมูลที่อนุญาตให้แก้ไขค่าทีละตำแหน่ง
+        เมื่อนำตัวชี้ตำแหน่งมาใช้ร่วมกับคำสั่งเงื่อนไขจากสัปดาห์ที่ผ่านมา เราสามารถตรวจสอบข้อมูลในช่องที่ระบุแล้วตัดสินใจแก้ไขค่าได้ทันที เนื่องจากลิสต์เป็นข้อมูลที่อนุญาตให้แก้ไขค่าทีละตำแหน่ง
       </p>
 
       <div class="interactive-panel">
@@ -633,7 +633,7 @@ print("ตัวแรกด้วย -len() คือ", scores[-len(scores)])</
 
       <div class="colab-box">
         <div class="colab-header">
-          <div class="colab-title">ช่วงลองเล่น ลองดู เขียนเงื่อนไขแก้ไขรายการในโคแล็บ</div>
+          <div class="colab-title">ช่วงลองเล่น ลองดู เขียนเงื่อนไขแก้ไขลิสต์ในโคแล็บ</div>
           <div class="colab-actions">
             <button class="btn-copy" onclick="copyColabCode('colab-2', this)">คัดลอกโค้ด</button>
           </div>
@@ -647,7 +647,7 @@ if scores[pos] &lt; 50:
 else:
     print("ตำแหน่ง", pos, "ผ่านเกณฑ์แล้ว")
 
-print("รายการล่าสุด", scores)</pre>
+print("ลิสต์ล่าสุด", scores)</pre>
         <div class="colab-hint">คำแนะนำ ลองเปลี่ยนค่าตัวแปร <code>pos</code> เป็น 1 และ 2 แล้วรันซ้ำเพื่อดูการทำงานของเงื่อนไข</div>
       </div>
     </section>
@@ -700,11 +700,11 @@ print("รหัสใหม่คือ", new_code)</pre>
       <span class="section-tag">ชั่วโมงที่ 2 บทที่ 4</span>
       <h2>การวนซ้ำผ่านตัวชี้ตำแหน่งด้วยคำสั่ง <code>for</code> ร่วมกับ <code>range</code> และ <code>len</code></h2>
       <p>
-        ในบทที่ 2 หากรายการมีคะแนนสอบจำนวนมาก การเขียนคำสั่ง <code>if scores[0] &lt; 50</code> ไล่ทีละบรรทัดย่อมทำได้ช้าและซ้ำซ้อน เราจึงใช้คำสั่งวนซ้ำ (Loop) เพื่อสร้างลำดับตัวชี้ตำแหน่งอัตโนมัติ
+        ในบทที่ 2 หากลิสต์มีคะแนนสอบจำนวนมาก การเขียนคำสั่ง <code>if scores[0] &lt; 50</code> ไล่ทีละบรรทัดย่อมทำได้ช้าและซ้ำซ้อน เราจึงใช้คำสั่งวนซ้ำ (Loop) เพื่อสร้างลำดับตัวชี้ตำแหน่งอัตโนมัติ
       </p>
       <div class="info-box">
         <strong>หลักการทำงานของ <code>for i in range(len(scores))</code></strong>
-        <br />1. <code>len(scores)</code> ทำหน้าที่นับจำนวนสมาชิกในรายการ เช่น รายการมี 4 ตัว จะได้ค่า <code>4</code>
+        <br />1. <code>len(scores)</code> ทำหน้าที่นับจำนวนสมาชิกในลิสต์ เช่น ลิสต์มี 4 ตัว จะได้ค่า <code>4</code>
         <br />2. <code>range(4)</code> ทำหน้าที่สร้างลำดับตัวเลขตัวชี้ตำแหน่งตั้งแต่ <code>0</code> <code>1</code> <code>2</code> จนถึง <code>3</code>
         <br />3. ตัวแปร <code>i</code> จะรับตัวชี้ตำแหน่งทีละรอบ เพื่อนำไปใช้ตรวจสอบและแก้ไขค่าใน <code>scores[i]</code>
       </div>
@@ -723,7 +723,7 @@ print("รหัสใหม่คือ", new_code)</pre>
 
       <div class="colab-box">
         <div class="colab-header">
-          <div class="colab-title">ช่วงลองเล่น ลองดู ทดลองวนซ้ำปรับคะแนนทั้งรายการในโคแล็บ</div>
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดลองวนซ้ำปรับคะแนนทั้งลิสต์ในโคแล็บ</div>
           <div class="colab-actions">
             <button class="btn-copy" onclick="copyColabCode('colab-4', this)">คัดลอกโค้ด</button>
           </div>
@@ -735,7 +735,7 @@ for i in range(len(scores)):
         scores[i] = 50
 
 print("คะแนนหลังปรับทั้งห้อง", scores)</pre>
-        <div class="colab-hint">คำแนะนำ ลองเปลี่ยนเกณฑ์จาก 50 เป็น 60 หรือเพิ่มตัวเลขลงในรายการ <code>scores</code> แล้วสังเกตว่าโปรแกรมยังคงทำงานได้ครบทุกตัวโดยไม่ต้องแก้คำสั่งวนซ้ำ</div>
+        <div class="colab-hint">คำแนะนำ ลองเปลี่ยนเกณฑ์จาก 50 เป็น 60 หรือเพิ่มตัวเลขลงในลิสต์ <code>scores</code> แล้วสังเกตว่าโปรแกรมยังคงทำงานได้ครบทุกตัวโดยไม่ต้องแก้คำสั่งวนซ้ำ</div>
       </div>
     </section>
 
@@ -765,7 +765,7 @@ print("คะแนนหลังปรับทั้งห้อง", scores)
   </main>
 
   <footer>
-    สื่อการสอนวิทยาการคำนวณระดับชั้นมัธยมศึกษาปีที่ 1 และ 2 เรื่องตัวชี้ตำแหน่ง รายการ ข้อความ เงื่อนไข และการวนซ้ำ
+    สื่อการสอนวิทยาการคำนวณระดับชั้นมัธยมศึกษาปีที่ 1 และ 2 เรื่องตัวชี้ตำแหน่ง ลิสต์ ข้อความ เงื่อนไข และการวนซ้ำ
   </footer>
 
   <script>
@@ -1058,7 +1058,7 @@ print("คะแนนหลังปรับทั้งห้อง", scores)
           "word[-1] = \"S\""
         ],
         answer: 2,
-        explain: "items เป็นรายการจึงแก้ไขค่าในตำแหน่ง 0 ได้ ส่วน word เป็นข้อความแก้ไขทีละตัวไม่ได้"
+        explain: "items เป็นลิสต์จึงแก้ไขค่าในตำแหน่ง 0 ได้ ส่วน word เป็นข้อความแก้ไขทีละตัวไม่ได้"
       },
       {
         prompt: "กำหนดให้ code = \"P123\" หากต้องการสร้างข้อความใหม่เป็น \"S123\" ต้องใช้คำสั่งใด",
@@ -1085,7 +1085,7 @@ print("คะแนนหลังปรับทั้งห้อง", scores)
         explain: "len(vals) เท่ากับ 4 และ range(4) สร้างลำดับตัวชี้ตำแหน่งตั้งแต่ 0 ถึง 3"
       },
       {
-        prompt: "ผลลัพธ์สุดท้ายของรายการ arr หลังจบคำสั่งวนซ้ำคือข้อใด",
+        prompt: "ผลลัพธ์สุดท้ายของลิสต์ arr หลังจบคำสั่งวนซ้ำคือข้อใด",
         code: "arr = [2, 9, 4, 7]\nfor i in range(len(arr)):\n    if arr[i] < 5:\n        arr[i] = arr[i] * 2\nprint(arr)",
         options: [
           "[4, 9, 8, 7]",

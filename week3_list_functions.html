@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>บทเรียนเรื่องฟังก์ชันพื้นฐานของรายการ</title>
+  <title>บทเรียนเรื่องฟังก์ชันพื้นฐานของลิสต์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -504,7 +504,7 @@
 <body>
 
   <header>
-    <h1>ฟังก์ชันพื้นฐานของรายการ</h1>
+    <h1>ฟังก์ชันพื้นฐานของลิสต์</h1>
     <p>สื่อการสอนวิทยาการคำนวณเรื่อง <code>min</code> <code>max</code> <code>sum</code> <code>sorted</code> และ <code>sorted(..., reverse=True)</code></p>
   </header>
 
@@ -522,9 +522,9 @@
     <!-- Section 1 -->
     <section id="sec-intro" class="card">
       <span class="section-tag">บทที่ 1</span>
-      <h2>รู้จักฟังก์ชัน (Function) สำหรับจัดการรายการ (List)</h2>
+      <h2>รู้จักฟังก์ชัน (Function) สำหรับจัดการลิสต์ (List)</h2>
       <p>
-        ในภาษาไพทอน (Python) มีฟังก์ชันสำเร็จรูปที่ช่วยให้เราคำนวณและเรียงลำดับข้อมูลภายในรายการได้ทันที โดยไม่ต้องเขียนคำสั่งวนซ้ำเองทุกครั้ง ได้แก่
+        ในภาษาไพทอน (Python) มีฟังก์ชันสำเร็จรูปที่ช่วยให้เราคำนวณและเรียงลำดับข้อมูลภายในลิสต์ได้ทันที โดยไม่ต้องเขียนคำสั่งวนซ้ำเองทุกครั้ง ได้แก่
       </p>
       <table>
         <thead>
@@ -536,41 +536,41 @@
         <tbody>
           <tr>
             <td><code>min(x)</code></td>
-            <td>หาค่าน้อยที่สุดภายในรายการ <code>x</code></td>
+            <td>หาค่าน้อยที่สุดภายในลิสต์ <code>x</code></td>
           </tr>
           <tr>
             <td><code>max(x)</code></td>
-            <td>หาค่ามากที่สุดภายในรายการ <code>x</code></td>
+            <td>หาค่ามากที่สุดภายในลิสต์ <code>x</code></td>
           </tr>
           <tr>
             <td><code>sum(x)</code></td>
-            <td>หาผลรวมของตัวเลขทั้งหมดภายในรายการ <code>x</code></td>
+            <td>หาผลรวมของตัวเลขทั้งหมดภายในลิสต์ <code>x</code></td>
           </tr>
           <tr>
             <td><code>sorted(x)</code></td>
-            <td>สร้างรายการใหม่ที่เรียงลำดับจากน้อยไปมาก โดยไม่แก้ไขรายการเดิม</td>
+            <td>สร้างลิสต์ใหม่ที่เรียงลำดับจากน้อยไปมาก โดยไม่แก้ไขลิสต์เดิม</td>
           </tr>
           <tr>
             <td><code>sorted(x, reverse=True)</code></td>
-            <td>สร้างรายการใหม่ที่เรียงลำดับจากมากไปน้อย โดยไม่แก้ไขรายการเดิม</td>
+            <td>สร้างลิสต์ใหม่ที่เรียงลำดับจากมากไปน้อย โดยไม่แก้ไขลิสต์เดิม</td>
           </tr>
         </tbody>
       </table>
       <div class="info-box">
-        <strong>ข้อสังเกตสำคัญ</strong> คำสั่ง <code>sorted</code> จะคืนค่ารายการใหม่ที่เรียงลำดับแล้วออกมาให้ใช้งาน แต่ข้อมูลในรายการต้นฉบับยังคงเรียงตามลำดับเดิมไม่เปลี่ยนแปลง
+        <strong>ข้อสังเกตสำคัญ</strong> คำสั่ง <code>sorted</code> จะคืนค่าลิสต์ใหม่ที่เรียงลำดับแล้วออกมาให้ใช้งาน แต่ข้อมูลในลิสต์ต้นฉบับยังคงเรียงตามลำดับเดิมไม่เปลี่ยนแปลง
       </div>
     </section>
 
     <!-- Section 2: Decimal Example -->
     <section id="sec-decimal" class="card">
       <span class="section-tag teal">บทที่ 2 ตัวอย่างชุดที่ 1</span>
-      <h2>การใช้งานกับรายการเลขทศนิยมที่มีค่าใกล้เคียงกัน</h2>
+      <h2>การใช้งานกับลิสต์เลขทศนิยมที่มีค่าใกล้เคียงกัน</h2>
       <p>
         เมื่อข้อมูลเป็นตัวเลขทศนิยมที่มีค่าใกล้เคียงกัน เช่น คะแนนการแข่งขัน <code>scores = [9.82, 9.79, 9.85, 9.81]</code> การใช้ฟังก์ชันจะช่วยให้เปรียบเทียบและเรียงลำดับได้แม่นยำและรวดเร็ว
       </p>
 
       <div class="interactive-panel">
-        <div class="panel-title">ทดลองกดเลือกคำสั่งด้านล่างเพื่อดูผลลัพธ์ของรายการเลขทศนิยม</div>
+        <div class="panel-title">ทดลองกดเลือกคำสั่งด้านล่างเพื่อดูผลลัพธ์ของลิสต์เลขทศนิยม</div>
         <div id="dec-slots" class="slots-row"></div>
         <div class="controls-row">
           <button class="btn btn-primary code-font" onclick="runDecCmd('min')">min(scores)</button>
@@ -598,21 +598,21 @@ print("max =", max(scores))
 print("sum =", sum(scores))
 print("sorted =", sorted(scores))
 print("sorted reverse =", sorted(scores, reverse=True))
-print("รายการเดิม =", scores)</pre>
-        <div class="colab-hint">คำแนะนำ ลองเพิ่มเลขทศนิยมที่ใกล้เคียงกันอีก 1 ค่าเข้าไปในรายการ <code>scores</code> แล้วรันเพื่อดูผลลัพธ์ที่เปลี่ยนแปลง</div>
+print("ลิสต์เดิม =", scores)</pre>
+        <div class="colab-hint">คำแนะนำ ลองเพิ่มเลขทศนิยมที่ใกล้เคียงกันอีก 1 ค่าเข้าไปในลิสต์ <code>scores</code> แล้วรันเพื่อดูผลลัพธ์ที่เปลี่ยนแปลง</div>
       </div>
     </section>
 
     <!-- Section 3: String List Example -->
     <section id="sec-string" class="card">
       <span class="section-tag amber">บทที่ 3 ตัวอย่างชุดที่ 2</span>
-      <h2>ผลลัพธ์ของทุกคำสั่งเมื่อใช้กับรายการข้อความ</h2>
+      <h2>ผลลัพธ์ของทุกคำสั่งเมื่อใช้กับลิสต์ข้อความ</h2>
       <p>
-        เมื่อข้อมูลภายในรายการเป็นข้อความ เช่น <code>words = ["banana", "apple", "cherry", "date"]</code> คำสั่งเปรียบเทียบและเรียงลำดับจะพิจารณาตามลำดับตัวอักษรภาษาอังกฤษจาก A ไป Z ดังผลลัพธ์ต่อไปนี้
+        เมื่อข้อมูลภายในลิสต์เป็นข้อความ เช่น <code>words = ["banana", "apple", "cherry", "date"]</code> คำสั่งเปรียบเทียบและเรียงลำดับจะพิจารณาตามลำดับตัวอักษรภาษาอังกฤษจาก A ไป Z ดังผลลัพธ์ต่อไปนี้
       </p>
 
       <div class="interactive-panel">
-        <div class="panel-title">ผลลัพธ์ของคำสั่งทั้งหมดบนรายการข้อความ <code>words = ["banana", "apple", "cherry", "date"]</code></div>
+        <div class="panel-title">ผลลัพธ์ของคำสั่งทั้งหมดบนลิสต์ข้อความ <code>words = ["banana", "apple", "cherry", "date"]</code></div>
         <div id="str-slots" class="slots-row"></div>
         <div class="code-console code-font">
           <div><span class="kw">words</span> = [<span class="str">"banana"</span>, <span class="str">"apple"</span>, <span class="str">"cherry"</span>, <span class="str">"date"</span>]</div>
@@ -634,7 +634,7 @@ print("รายการเดิม =", scores)</pre>
 
       <div class="colab-box">
         <div class="colab-header">
-          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบทุกคำสั่งกับรายการข้อความในโคแล็บ</div>
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบทุกคำสั่งกับลิสต์ข้อความในโคแล็บ</div>
           <div class="colab-actions">
             <button class="btn-copy" onclick="copyColabCode('colab-2', this)">คัดลอกโค้ด</button>
           </div>
@@ -660,8 +660,8 @@ print("sorted reverse =", sorted(words, reverse=True))
         <thead>
           <tr>
             <th>ฟังก์ชัน</th>
-            <th>รายการตัวเลขทศนิยม</th>
-            <th>รายการข้อความ</th>
+            <th>ลิสต์ตัวเลขทศนิยม</th>
+            <th>ลิสต์ข้อความ</th>
           </tr>
         </thead>
         <tbody>
@@ -697,8 +697,8 @@ print("sorted reverse =", sorted(words, reverse=True))
     <!-- Section 5: Interactive Game -->
     <section id="sec-game" class="card">
       <span class="section-tag teal">กิจกรรมสรุปบทเรียน</span>
-      <h2>เกมทายผลลัพธ์ฟังก์ชันของรายการ</h2>
-      <p>ตอบคำถามจำนวน 8 ข้อ เพื่อทบทวนการใช้งานฟังก์ชันทั้ง 5 คำสั่งกับรายการตัวเลขทศนิยมและรายการข้อความ</p>
+      <h2>เกมทายผลลัพธ์ฟังก์ชันของลิสต์</h2>
+      <p>ตอบคำถามจำนวน 8 ข้อ เพื่อทบทวนการใช้งานฟังก์ชันทั้ง 5 คำสั่งกับลิสต์ตัวเลขทศนิยมและลิสต์ข้อความ</p>
 
       <div class="interactive-panel">
         <div class="game-header">
@@ -720,7 +720,7 @@ print("sorted reverse =", sorted(words, reverse=True))
   </main>
 
   <footer>
-    สื่อการสอนวิทยาการคำนวณเรื่องฟังก์ชันพื้นฐานของรายการ
+    สื่อการสอนวิทยาการคำนวณเรื่องฟังก์ชันพื้นฐานของลิสต์
   </footer>
 
   <script>
@@ -757,13 +757,13 @@ print("sorted reverse =", sorted(words, reverse=True))
           `<div><span class="kw">print</span>(min(scores))</div>` +
           `<div class="out">ผลลัพธ์ 9.79</div>`;
         fb.className = "feedback-banner show info";
-        fb.textContent = "คำสั่ง min ค้นหาค่าที่น้อยที่สุดในรายการ ซึ่งคือ 9.79 ที่ตำแหน่ง 1";
+        fb.textContent = "คำสั่ง min ค้นหาค่าที่น้อยที่สุดในลิสต์ ซึ่งคือ 9.79 ที่ตำแหน่ง 1";
       } else if (cmd === "max") {
         con.innerHTML = baseLine +
           `<div><span class="kw">print</span>(max(scores))</div>` +
           `<div class="out">ผลลัพธ์ 9.85</div>`;
         fb.className = "feedback-banner show ok";
-        fb.textContent = "คำสั่ง max ค้นหาค่าที่มากที่สุดในรายการ ซึ่งคือ 9.85 ที่ตำแหน่ง 2";
+        fb.textContent = "คำสั่ง max ค้นหาค่าที่มากที่สุดในลิสต์ ซึ่งคือ 9.85 ที่ตำแหน่ง 2";
       } else if (cmd === "sum") {
         con.innerHTML = baseLine +
           `<div><span class="kw">print</span>(sum(scores))</div>` +
@@ -776,7 +776,7 @@ print("sorted reverse =", sorted(words, reverse=True))
           `<div class="out">ผลลัพธ์ [9.79, 9.81, 9.82, 9.85]</div>` +
           `<div class="cmt"># ค่าใน scores เดิมยังคงเป็น [9.82, 9.79, 9.85, 9.81]</div>`;
         fb.className = "feedback-banner show ok";
-        fb.textContent = "คำสั่ง sorted สร้างรายการใหม่ที่เรียงจากน้อยไปมาก โดยไม่เปลี่ยนลำดับเดิมของ scores";
+        fb.textContent = "คำสั่ง sorted สร้างลิสต์ใหม่ที่เรียงจากน้อยไปมาก โดยไม่เปลี่ยนลำดับเดิมของ scores";
       } else if (cmd === "sorted_rev") {
         con.innerHTML = baseLine +
           `<div><span class="kw">print</span>(sorted(scores, reverse=True))</div>` +
@@ -811,14 +811,14 @@ print("sorted reverse =", sorted(words, reverse=True))
         code: "nums = [3.45, 3.41, 3.49, 3.44]\nprint(min(nums))",
         options: ["3.45", "3.41", "3.49", "3.44"],
         answer: 1,
-        explain: "ค่าที่น้อยที่สุดในรายการทศนิยมชุดนี้คือ 3.41"
+        explain: "ค่าที่น้อยที่สุดในลิสต์ทศนิยมชุดนี้คือ 3.41"
       },
       {
         prompt: "กำหนดให้ nums = [3.45, 3.41, 3.49, 3.44] ผลลัพธ์ของ max(nums) คือข้อใด",
         code: "nums = [3.45, 3.41, 3.49, 3.44]\nprint(max(nums))",
         options: ["3.45", "3.41", "3.49", "3.44"],
         answer: 2,
-        explain: "ค่าที่มากที่สุดในรายการทศนิยมชุดนี้คือ 3.49"
+        explain: "ค่าที่มากที่สุดในลิสต์ทศนิยมชุดนี้คือ 3.49"
       },
       {
         prompt: "กำหนดให้ weights = [1.25, 1.35, 1.40] ผลลัพธ์ของ sum(weights) คือข้อใด",
@@ -849,7 +849,7 @@ print("sorted reverse =", sorted(words, reverse=True))
           "เกิดข้อผิดพลาด"
         ],
         answer: 2,
-        explain: "คำสั่ง sorted ไม่แก้ไขรายการต้นฉบับ ดังนั้น nums ยังคงเป็น [2.5, 2.1, 2.9]"
+        explain: "คำสั่ง sorted ไม่แก้ไขลิสต์ต้นฉบับ ดังนั้น nums ยังคงเป็น [2.5, 2.1, 2.9]"
       },
       {
         prompt: "กำหนดให้ pets = [\"dog\", \"cat\", \"ant\"] ผลลัพธ์ของ min(pets) คือข้อใด",
@@ -880,7 +880,7 @@ print("sorted reverse =", sorted(words, reverse=True))
           "\"a\""
         ],
         answer: 2,
-        explain: "คำสั่ง sum ใช้หาผลรวมของตัวเลขเท่านั้น ไม่สามารถใช้กับรายการข้อความได้"
+        explain: "คำสั่ง sum ใช้หาผลรวมของตัวเลขเท่านั้น ไม่สามารถใช้กับลิสต์ข้อความได้"
       }
     ];
 
