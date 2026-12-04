@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทเรียนเรื่องฟังก์ชันของลิสต์ การจัดรูปแบบข้อมูล และการสร้างฟังก์ชัน (ม.1 และ ม.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-light: #e0e7ff;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    code, .code-font {
+      font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 27, 75, 0.22);
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 0 auto;
+      opacity: 0.94;
+      font-size: 1.04rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-soft);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-tag.teal {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .section-tag.amber {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 1rem 0 0.5rem;
+      color: #0f172a;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border-left: 5px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1rem 0;
+    }
+
+    .info-box.warning {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .info-box.success {
+      background: var(--success-light);
+      border-left-color: var(--success);
+    }
+
+    .interactive-panel {
+      background: #f8fafc;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      color: var(--primary);
+    }
+
+    .slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .slot-box {
+      min-width: 122px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.75rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .slot-box.highlight {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(55, 48, 163, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .slot-box.highlight-max {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .slot-index {
+      display: inline-block;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .slot-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .slot-code {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-console {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    .code-console .kw { color: #93c5fd; }
+    .code-console .str { color: #86efac; }
+    .code-console .num { color: #fcd34d; }
+    .code-console .out { color: #f8fafc; font-weight: 700; }
+    .code-console .err { color: #fca5a5; font-weight: 700; }
+    .code-console .cmt { color: #94a3b8; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    input[type="number"], button {
+      font-family: inherit;
+      font-size: 0.96rem;
+      border-radius: 10px;
+      padding: 0.5rem 0.95rem;
+    }
+
+    input[type="number"] {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+      width: 110px;
+      text-align: center;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-soft:hover { background: #cbd5e1; }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--success-light); color: #166534; border: 1px solid #86efac; }
+    .feedback-banner.bad { background: var(--danger-light); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback-banner.info { background: var(--primary-light); color: var(--primary); border: 1px solid #a5b4fc; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Colab Box */
+    .colab-box {
+      background: #fffdf5;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-top: 1.25rem;
+    }
+
+    .colab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .colab-title {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 1.02rem;
+    }
+
+    .colab-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover { background: #d97706; }
+    .btn-copy.copied { background: var(--success); }
+
+    .btn-colab-link {
+      text-decoration: none;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-colab-link:hover { background: #fde68a; }
+
+    .colab-code {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .colab-hint {
+      margin-top: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ฟังก์ชันของลิสต์ การจัดรูปแบบวันเกิด และการสร้างฟังก์ชัน</h1>
+    <p>เอกสารทบทวนบทเรียนวิทยาการคำนวณระดับชั้นมัธยมศึกษาปีที่ 1 และ 2</p>
+  </header>
+
+  <nav aria-label="เมนูหลัก">
+    <div class="nav-inner">
+      <a class="nav-btn" href="#sec-numbers">1. ฟังก์ชันกับเลขทศนิยม</a>
+      <a class="nav-btn" href="#sec-words">2. การเรียงข้อความซับซ้อน</a>
+      <a class="nav-btn" href="#sec-birthday">3. โจทย์รูปแบบวันเกิด</a>
+      <a class="nav-btn" href="#sec-def">4. การสร้างฟังก์ชัน</a>
+      <a class="nav-btn" href="#sec-grade">5. ฟังก์ชันคำนวณเกรด</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Numbers -->
+    <section id="sec-numbers" class="card">
+      <span class="section-tag">บทที่ 1</span>
+      <h2>ฟังก์ชัน (Function) ของลิสต์ (List) กับเลขทศนิยม</h2>
+      <p>
+        ในภาษาไพทอน (Python) เราใช้คำสั่ง <code>min</code> <code>max</code> <code>sum</code> <code>sorted</code> และ <code>sorted(..., reverse=True)</code> เพื่อคำนวณและเรียงลำดับข้อมูลในลิสต์ได้ทันที ตัวอย่างชุดแรกใช้ลิสต์เลขทศนิยมที่มีค่าใกล้เคียงกันคือ <code>numbers = [10.145, 20.2, 20.203, 10.124]</code>
+      </p>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ทดลองกดเลือกคำสั่งเพื่อดูผลลัพธ์ของลิสต์เลขทศนิยม</div>
+        <div id="num-slots" class="slots-row"></div>
+        <div class="controls-row">
+          <button class="btn btn-primary code-font" onclick="runNumCmd('min')">min(numbers)</button>
+          <button class="btn btn-teal code-font" onclick="runNumCmd('max')">max(numbers)</button>
+          <button class="btn btn-soft code-font" onclick="runNumCmd('sum')">sum(numbers)</button>
+          <button class="btn btn-soft code-font" onclick="runNumCmd('sorted')">sorted(numbers)</button>
+          <button class="btn btn-soft code-font" onclick="runNumCmd('sorted_rev')">sorted(numbers, reverse=True)</button>
+        </div>
+        <div id="num-console" class="code-console code-font"></div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบคำสั่งกับลิสต์เลขทศนิยมในกูเกิลโคแล็บ (Google Colab)</div>
+          <div class="colab-actions">
+            <a class="btn-colab-link" href="https://colab.research.google.com/" target="_blank" rel="noopener">เปิดโคแล็บ</a>
+            <button class="btn-copy" onclick="copyColabCode('colab-1', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-1" class="colab-code code-font">numbers = [10.145, 20.2, 20.203, 10.124]
+print(min(numbers))
+print(max(numbers))
+print(sum(numbers))
+print(sorted(numbers))
+print(sorted(numbers, reverse=True))</pre>
+      </div>
+    </section>
+
+    <!-- Section 2: Complex String Sorting -->
+    <section id="sec-words" class="card">
+      <span class="section-tag amber">บทที่ 2</span>
+      <h2>การเรียงลำดับข้อความที่ซับซ้อนขึ้น</h2>
+      <p>
+        ตัวอย่างชุดที่สองใช้ลิสต์ข้อความที่มีทั้งตัวพิมพ์เล็ก ตัวพิมพ์ใหญ่ และคำที่มีส่วนขึ้นต้นเหมือนกันคือ <code>words = ["apple", "application", "Apple", "APPLE"]</code>
+      </p>
+
+      <div class="info-box warning">
+        <strong>หลักการเปรียบเทียบตัวอักษรในคอมพิวเตอร์</strong>
+        <br />คอมพิวเตอร์เปรียบเทียบข้อความทีละตัวอักษรจากซ้ายไปขวาตามรหัสมาตรฐานแอสกี (ASCII) โดยตัวอักษรพิมพ์ใหญ่มีรหัสน้อยกว่าตัวอักษรพิมพ์เล็ก
+        <br />1. รหัสของ <code>'A'</code> คือ 65 ส่วน <code>'a'</code> คือ 97 ดังนั้นคำที่ขึ้นต้นด้วย <code>A</code> จึงมาก่อนคำที่ขึ้นต้นด้วย <code>a</code>
+        <br />2. ระหว่าง <code>"APPLE"</code> กับ <code>"Apple"</code> ตำแหน่งที่ 1 คือ <code>'P'</code> (รหัส 80) กับ <code>'p'</code> (รหัส 112) ดังนั้น <code>"APPLE"</code> จึงมาก่อน <code>"Apple"</code>
+        <br />3. ระหว่าง <code>"apple"</code> กับ <code>"application"</code> ตำแหน่งที่ 4 คือ <code>'e'</code> (รหัส 101) กับ <code>'i'</code> (รหัส 105) ดังนั้น <code>"apple"</code> จึงมาก่อน <code>"application"</code>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ผลลัพธ์ของทุกคำสั่งบนลิสต์ <code>words</code></div>
+        <div class="code-console code-font" style="margin-top:0;">
+          <div><span class="kw">words</span> = [<span class="str">"apple"</span>, <span class="str">"application"</span>, <span class="str">"Apple"</span>, <span class="str">"APPLE"</span>]</div>
+          <div style="margin-top:0.45rem;"><span class="kw">print</span>(min(words))</div>
+          <div class="out">ผลลัพธ์ APPLE</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(max(words))</div>
+          <div class="out">ผลลัพธ์ application</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sum(words))</div>
+          <div class="err">TypeError unsupported operand type(s) for + 'int' and 'str'</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sorted(words))</div>
+          <div class="out">ผลลัพธ์ ['APPLE', 'Apple', 'apple', 'application']</div>
+          <div style="margin-top:0.4rem;"><span class="kw">print</span>(sorted(words, reverse=True))</div>
+          <div class="out">ผลลัพธ์ ['application', 'apple', 'Apple', 'APPLE']</div>
+        </div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบคำสั่งกับลิสต์ข้อความในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-2', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-2" class="colab-code code-font">words = ["apple", "application", "Apple", "APPLE"]
+print(min(words))
+print(max(words))
+# print(sum(words)) # ลบเครื่องหมาย # ด้านหน้าเพื่อดูข้อผิดพลาด TypeError
+print(sorted(words))
+print(sorted(words, reverse=True))</pre>
+      </div>
+    </section>
+
+    <!-- Section 3: Birthday Format Exercise -->
+    <section id="sec-birthday" class="card">
+      <span class="section-tag teal">บทที่ 3 แบบฝึกหัดในห้องเรียน</span>
+      <h2>การออกแบบรูปแบบการเก็บข้อมูลวันเกิด</h2>
+      <p>
+        โจทย์ตั้งต้นคือต้องการเก็บข้อมูลวันเกิดของนักเรียนหลายๆ คน เช่น <code>"3 ธันวาคม 2569"</code> <code>"15 มกราคม 2556"</code> และ <code>"9 ตุลาคม 2555"</code> เพื่อให้สามารถใช้คำสั่ง <code>sorted</code> เรียงลำดับจากคนที่เกิดก่อนไปหลัง หรือใช้ <code>min</code> และ <code>max</code> เพื่อหาคนที่อายุมากที่สุดและน้อยที่สุดได้ถูกต้อง
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>รูปแบบที่ทดลองคิด</th>
+            <th>ปัญหาที่พบเมื่อสั่ง <code>sorted</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>"3 ธันวาคม 2569"</code></td>
+            <td>เปรียบเทียบจากวันที่ด้านหน้าและชื่อเดือนตามตัวอักษรไทย ทำให้ลำดับปีและเดือนคลาดเคลื่อน</td>
+          </tr>
+          <tr>
+            <td><code>"03/12/2569"</code></td>
+            <td>เรียงตามตัวเลขวันก่อนเดือนและปี เช่น วันที่ 03 ของปีใหม่จะมาก่อนวันที่ 15 ของปีเก่า</td>
+          </tr>
+          <tr>
+            <td><code>"2569-12-03"</code> (<code>yyyy-mm-dd</code>)</td>
+            <td>เรียงตามปี 4 หลัก ตามด้วยเดือน 2 หลัก และวัน 2 หลัก ทำให้เรียงลำดับเวลาได้ถูกต้องทุกกรณี</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box success">
+        <strong>ข้อสรุปจากการระดมความคิด</strong> รูปแบบมาตรฐานสากล <code>yyyy-mm-dd</code> เช่น <code>"2569-12-03"</code> ช่วยให้คำสั่ง <code>min</code> <code>max</code> และ <code>sorted</code> บนข้อความเรียงลำดับเวลาได้อย่างแม่นยำโดยไม่ต้องแปลงข้อมูลเพิ่มเติม
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดสอบเรียงวันเกิดรูปแบบ yyyy-mm-dd ในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-3', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-3" class="colab-code code-font">birthdays = ["2569-12-03", "2556-01-15", "2555-10-09"]
+
+print("เรียงจากเกิดก่อนไปหลัง", sorted(birthdays))
+print("เกิดก่อนที่สุด", min(birthdays))
+print("เกิดหลังที่สุด", max(birthdays))</pre>
+      </div>
+    </section>
+
+    <!-- Section 4: Defining Functions -->
+    <section id="sec-def" class="card">
+      <span class="section-tag">บทที่ 4</span>
+      <h2>การสร้างฟังก์ชันด้วยตนเอง (<code>def</code> และ <code>return</code>)</h2>
+      <p>
+        นอกจากฟังก์ชันสำเร็จรูปแล้ว เรายังสามารถสร้างฟังก์ชันขึ้นใช้เองด้วยคำสั่ง <code>def</code> เพื่อรับค่าข้อมูลเข้าไปประมวลผลและส่งผลลัพธ์กลับออกมาด้วยคำสั่ง <code>return</code> ตัวอย่างเช่น ฟังก์ชันหาค่ามากกว่าระหว่างตัวเลขสองตัว
+      </p>
+
+      <div class="info-box">
+        <strong>การทำงานของ <code>max_of_two(x, y)</code></strong>
+        <br />1. หากเงื่อนไข <code>x &gt; y</code> เป็นจริง ฟังก์ชันจะส่งค่า <code>x</code> กลับและหยุดทำงานทันที
+        <br />2. หากเงื่อนไขเป็นเท็จ คำสั่งถัดไปคือ <code>return y</code> จะทำงานเพื่อส่งค่า <code>y</code> กลับแทน
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ตัวอย่างฟังก์ชัน max_of_two ในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-4', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-4" class="colab-code code-font">def max_of_two(x, y):
+    if x &gt; y:
+        return x
+    return y
+
+print(max_of_two(3, 10))</pre>
+      </div>
+    </section>
+
+    <!-- Section 5: Grade Function Exercise -->
+    <section id="sec-grade" class="card">
+      <span class="section-tag teal">บทที่ 5 แบบฝึกหัดประยุกต์</span>
+      <h2>การเขียนฟังก์ชันรับคะแนน (<code>score</code>) และคืนค่าเกรด</h2>
+      <p>
+        นำความรู้เรื่องเงื่อนไข <code>if</code> และ <code>return</code> มาประยุกต์เขียนฟังก์ชันรับค่าคะแนน <code>score</code> โดยตรวจสอบความถูกต้องของช่วงคะแนนก่อน หากคะแนนต่ำกว่า 0 หรือมากกว่า 100 ให้คืนค่า <code>"Error"</code> มิฉะนั้นให้ส่งค่าเกรด <code>A</code> <code>B</code> <code>C</code> <code>D</code> หรือ <code>F</code> กลับออกมาตามเกณฑ์มาตรฐาน
+      </p>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ทดลองใส่คะแนนเพื่อตรวจสอบผลลัพธ์จากฟังก์ชันคำนวณเกรด (ลองใส่ค่าน้อยกว่า 0 หรือมากกว่า 100 ได้)</div>
+        <div class="controls-row">
+          <label for="score-input">คะแนน</label>
+          <input type="number" id="score-input" value="76" />
+          <button class="btn btn-teal" onclick="testGrade()">เรียกใช้ฟังก์ชัน</button>
+        </div>
+        <div id="grade-console" class="code-console code-font"></div>
+        <div id="grade-feedback" class="feedback-banner"></div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู โค้ดเฉลยฟังก์ชันคำนวณเกรดสำหรับทดสอบในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-5', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-5" class="colab-code code-font">def get_grade(score):
+    if score &lt; 0 or score &gt; 100:
+        return "Error"
+    if score &gt;= 80:
+        return "A"
+    if score &gt;= 70:
+        return "B"
+    if score &gt;= 60:
+        return "C"
+    if score &gt;= 50:
+        return "D"
+    return "F"
+
+print("คะแนน 85 ได้เกรด", get_grade(85))
+print("คะแนน 76 ได้เกรด", get_grade(76))
+print("คะแนน 45 ได้เกรด", get_grade(45))
+print("คะแนน 105 ได้เกรด", get_grade(105))
+print("คะแนน -5 ได้เกรด", get_grade(-5))</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    สื่อการสอนวิทยาการคำนวณระดับชั้นมัธยมศึกษาปีที่ 1 และ 2 สัปดาห์ที่ 3
+  </footer>
+
+  <script>
+    // ---------- Section 1: Numbers ----------
+    const numData = [10.145, 20.2, 20.203, 10.124];
+
+    function renderNumSlots(mode) {
+      const container = document.getElementById("num-slots");
+      container.innerHTML = "";
+      numData.forEach((val, idx) => {
+        const box = document.createElement("div");
+        let cls = "slot-box";
+        if (mode === "min" && val === 10.124) cls += " highlight";
+        if (mode === "max" && val === 20.203) cls += " highlight-max";
+        if (mode === "sum") cls += " highlight";
+        box.className = cls;
+        box.innerHTML = `
+          <div class="slot-index">ตำแหน่ง ${idx}</div>
+          <div class="slot-val code-font">${val}</div>
+          <div class="slot-code code-font">numbers[${idx}]</div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function runNumCmd(cmd) {
+      renderNumSlots(cmd);
+      const con = document.getElementById("num-console");
+      const baseLine = `<div><span class="kw">numbers</span> = [<span class="num">10.145</span>, <span class="num">20.2</span>, <span class="num">20.203</span>, <span class="num">10.124</span>]</div>`;
+      if (cmd === "min") {
+        con.innerHTML = baseLine + `<div><span class="kw">print</span>(min(numbers))</div><div class="out">ผลลัพธ์ 10.124</div>`;
+      } else if (cmd === "max") {
+        con.innerHTML = baseLine + `<div><span class="kw">print</span>(max(numbers))</div><div class="out">ผลลัพธ์ 20.203</div>`;
+      } else if (cmd === "sum") {
+        con.innerHTML = baseLine + `<div><span class="kw">print</span>(sum(numbers))</div><div class="out">ผลลัพธ์ 60.672</div>`;
+      } else if (cmd === "sorted") {
+        con.innerHTML = baseLine + `<div><span class="kw">print</span>(sorted(numbers))</div><div class="out">ผลลัพธ์ [10.124, 10.145, 20.2, 20.203]</div>`;
+      } else if (cmd === "sorted_rev") {
+        con.innerHTML = baseLine + `<div><span class="kw">print</span>(sorted(numbers, reverse=True))</div><div class="out">ผลลัพธ์ [20.203, 20.2, 10.145, 10.124]</div>`;
+      }
+    }
+
+    // ---------- Section 5: Grade Tester ----------
+    function computeGrade(score) {
+      if (score < 0 || score > 100) return "Error";
+      if (score >= 80) return "A";
+      if (score >= 70) return "B";
+      if (score >= 60) return "C";
+      if (score >= 50) return "D";
+      return "F";
+    }
+
+    function testGrade() {
+      const val = parseFloat(document.getElementById("score-input").value);
+      const con = document.getElementById("grade-console");
+      const fb = document.getElementById("grade-feedback");
+
+      if (isNaN(val)) {
+        fb.className = "feedback-banner show bad";
+        fb.textContent = "กรุณาระบุตัวเลขคะแนนให้ถูกต้อง";
+        return;
+      }
+
+      const grade = computeGrade(val);
+      con.innerHTML =
+        `<div><span class="kw">print</span>(get_grade(<span class="num">${val}</span>))</div>` +
+        `<div class="${grade === "Error" ? "err" : "out"}">ผลลัพธ์ที่ได้คือ "${grade}"</div>`;
+
+      if (grade === "Error") {
+        fb.className = "feedback-banner show bad";
+        fb.textContent = `คะแนน ${val} อยู่นอกช่วง 0 ถึง 100 จึงคืนค่า "Error"`;
+      } else {
+        fb.className = grade === "F" ? "feedback-banner show bad" : "feedback-banner show ok";
+        fb.textContent = `คะแนน ${val} ตรงตามเงื่อนไขและคืนค่าเกรด "${grade}"`;
+      }
+    }
+
+    // ---------- Copy Code Helper ----------
+    function copyColabCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).textContent;
+      const onSuccess = () => {
+        const original = btn.textContent;
+        btn.textContent = "คัดลอกแล้ว ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(onSuccess).catch(() => fallbackCopy(codeText, onSuccess));
+      } else {
+        fallbackCopy(codeText, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } finally {
+        document.body.removeChild(area);
+      }
+    }
+
+    // Initialize
+    runNumCmd("min");
+    testGrade();
+  </script>
+</body>
+</html>
