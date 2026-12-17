@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทเรียนเรื่องการวนซ้ำด้วยคำสั่ง for สำหรับชั้น ป.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef3fb;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    code, .code-font {
+      font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      opacity: 0.94;
+      font-size: 1.04rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-soft);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-tag.teal {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .section-tag.amber {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border-left: 5px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1rem 0;
+    }
+
+    .info-box.warning {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .interactive-panel {
+      background: #f8fafc;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      color: var(--primary-dark);
+    }
+
+    .slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .slot-box {
+      min-width: 112px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.65rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .slot-box.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .slot-box.done {
+      border-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .slot-index {
+      display: inline-block;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .slot-emoji {
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin: 0.2rem 0;
+    }
+
+    .slot-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .code-console {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    .code-console .kw { color: #93c5fd; }
+    .code-console .str { color: #86efac; }
+    .code-console .num { color: #fcd34d; }
+    .code-console .out { color: #f8fafc; font-weight: 700; }
+    .code-console .cmt { color: #94a3b8; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 0.52rem 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-soft:hover { background: #cbd5e1; }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--success-light); color: #166534; border: 1px solid #86efac; }
+    .feedback-banner.bad { background: var(--danger-light); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback-banner.info { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #93c5fd; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Colab Box */
+    .colab-box {
+      background: #fffdf5;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-top: 1.25rem;
+    }
+
+    .colab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .colab-title {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 1.02rem;
+    }
+
+    .colab-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover { background: #d97706; }
+    .btn-copy.copied { background: var(--success); }
+
+    .btn-colab-link {
+      text-decoration: none;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-colab-link:hover { background: #fde68a; }
+
+    .colab-code {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .colab-hint {
+      margin-top: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Game */
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-pills {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.35s ease;
+    }
+
+    .game-question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: #0f172a;
+    }
+
+    .game-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .game-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .game-summary .big-score {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>การวนซ้ำด้วยคำสั่ง <code>for</code> กับตารางกิจวัตรประจำวัน</h1>
+    <p>สื่อการสอนวิทยาการคำนวณระดับชั้นประถมศึกษาปีที่ 6 เพื่อฝึกการทำซ้ำอย่างเป็นลำดับ</p>
+  </header>
+
+  <nav aria-label="เมนูหลัก">
+    <div class="nav-inner">
+      <a class="nav-btn" href="#sec-why">1. ทำไมต้องวนซ้ำ</a>
+      <a class="nav-btn" href="#sec-for-list">2. วนซ้ำในลิสต์ทีละตัว</a>
+      <a class="nav-btn" href="#sec-range">3. การนับรอบด้วย range</a>
+      <a class="nav-btn" href="#sec-summary">4. สรุปรูปแบบคำสั่ง</a>
+      <a class="nav-btn" href="#sec-game">5. เกมฝึกทักษะ</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1 -->
+    <section id="sec-why" class="card">
+      <span class="section-tag">บทที่ 1</span>
+      <h2>ทำไมต้องใช้การวนซ้ำ (Loop)</h2>
+      <p>
+        ในชีวิตประจำวันของนักเรียน มีกิจกรรมที่ต้องทำซ้ำทุกวันเรียงตามลำดับตั้งแต่เช้าจนเข้านอน หากเก็บกิจวัตรทั้ง 7 อย่างไว้ในลิสต์ (List) แล้วต้องการให้โปรแกรมแสดงผลทุกกิจกรรม การเขียนคำสั่ง <code>print</code> ทีละบรรทัดจะเสียเวลาและเขียนซ้ำหลายครั้ง
+      </p>
+      <div class="info-box">
+        <strong>หลักการของการวนซ้ำด้วย <code>for</code></strong> คือการสั่งให้คอมพิวเตอร์หยิบข้อมูลจากลิสต์มาทำงานทีละชิ้นตั้งแต่ตัวแรกจนครบทุกตัวโดยอัตโนมัติ ช่วยให้เขียนโค้ดสั้นลงและแก้ไขได้ง่าย
+      </div>
+    </section>
+
+    <!-- Section 2: for item in list -->
+    <section id="sec-for-list" class="card">
+      <span class="section-tag teal">บทที่ 2</span>
+      <h2>การวนซ้ำตารางกิจวัตรประจำวันด้วย <code>for ... in ...</code></h2>
+      <p>
+        เรากำหนดลิสต์ <code>routines</code> เพื่อเก็บกิจวัตรประจำวันทั้ง 7 อย่าง จากนั้นใช้คำสั่ง <code>for activity in routines</code> เพื่อดึงแต่ละกิจกรรมมาเก็บในตัวแปร <code>activity</code> แล้วสั่งพิมพ์ทีละรอบ
+      </p>
+
+      <div class="interactive-panel">
+        <div class="panel-title">ทดลองกดปุ่มด้านล่างเพื่อดูการวนซ้ำตารางกิจวัตรทีละรอบ</div>
+        <div id="routine-slots" class="slots-row"></div>
+        <div class="controls-row">
+          <button class="btn btn-primary" onclick="stepRoutine()">ทำรอบถัดไป</button>
+          <button class="btn btn-teal" onclick="runAllRoutine()">รันครบทั้งวัน</button>
+          <button class="btn btn-soft" onclick="resetRoutine()">เริ่มวันใหม่</button>
+        </div>
+        <div id="routine-console" class="code-console code-font"></div>
+        <div id="routine-feedback" class="feedback-banner"></div>
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู ทดลองวนซ้ำตารางกิจวัตรในกูเกิลโคแล็บ (Google Colab)</div>
+          <div class="colab-actions">
+            <a class="btn-colab-link" href="https://colab.research.google.com/" target="_blank" rel="noopener">เปิดโคแล็บ</a>
+            <button class="btn-copy" onclick="copyColabCode('colab-1', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-1" class="colab-code code-font">routines = ["ตื่นนอน", "อาบน้ำ", "กินข้าว", "มาโรงเรียน", "กลับบ้าน", "อ่านหนังสือ", "เข้านอน"]
+
+for activity in routines:
+    print("กิจกรรมตอนนี้คือ", activity)</pre>
+        <div class="colab-hint">คำแนะนำ ลองเพิ่มกิจกรรมของตนเอง เช่น <code>"ทำการบ้าน"</code> หรือ <code>"เล่นกีฬา"</code> เข้าไปในลิสต์แล้วกดรันอีกครั้ง</div>
+      </div>
+    </section>
+
+    <!-- Section 3: for with range -->
+    <section id="sec-range" class="card">
+      <span class="section-tag amber">บทที่ 3</span>
+      <h2>การใช้ <code>for</code> ร่วมกับ <code>range</code> เพื่อบอกลำดับกิจกรรม</h2>
+      <p>
+        หากต้องการแสดงหมายเลขลำดับของกิจกรรมด้วย เช่น กิจกรรมที่ 1 ตื่นนอน จนถึงกิจกรรมที่ 7 เข้านอน เราสามารถใช้คำสั่ง <code>range(len(routines))</code> เพื่อสร้างตัวเลขตัวชี้ตำแหน่ง (Index) ตั้งแต่ <code>0</code> ถึง <code>6</code> แล้วนำมาแสดงผลร่วมกัน
+      </p>
+
+      <div class="info-box warning">
+        <strong>ข้อควรจำเกี่ยวกับ <code>range</code></strong>
+        <br />คำสั่ง <code>range(7)</code> จะสร้างตัวเลขจำนวน 7 ตัว โดยเริ่มจาก <code>0</code> และจบที่ <code>6</code> (<code>0 1 2 3 4 5 6</code>) ดังนั้นเมื่อต้องการแสดงเป็นลำดับที่ 1 ถึง 7 ให้นำค่าตัวแปร <code>i</code> มาบวก 1
+      </div>
+
+      <div class="colab-box">
+        <div class="colab-header">
+          <div class="colab-title">ช่วงลองเล่น ลองดู พิมพ์ตารางกิจวัตรพร้อมหมายเลขลำดับในโคแล็บ</div>
+          <div class="colab-actions">
+            <button class="btn-copy" onclick="copyColabCode('colab-2', this)">คัดลอกโค้ด</button>
+          </div>
+        </div>
+        <pre id="colab-2" class="colab-code code-font">routines = ["ตื่นนอน", "อาบน้ำ", "กินข้าว", "มาโรงเรียน", "กลับบ้าน", "อ่านหนังสือ", "เข้านอน"]
+
+for i in range(len(routines)):
+    print("ลำดับที่", i + 1, "คือ", routines[i])</pre>
+        <div class="colab-hint">คำแนะนำ สังเกตความแตกต่างระหว่าง <code>i</code> ที่เริ่มจาก 0 กับ <code>i + 1</code> ที่เริ่มจาก 1</div>
+      </div>
+    </section>
+
+    <!-- Section 4: Summary -->
+    <section id="sec-summary" class="card">
+      <span class="section-tag">บทที่ 4</span>
+      <h2>สรุปรูปแบบคำสั่ง <code>for</code> ที่ใช้งานบ่อย</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>รูปแบบคำสั่ง</th>
+            <th>ค่าที่ได้ในแต่ละรอบ</th>
+            <th>เหมาะกับงานลักษณะใด</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>for activity in routines:</code></td>
+            <td>ได้ชื่อกิจกรรมในลิสต์ทีละตัวโดยตรง</td>
+            <td>เมื่อต้องการนำข้อมูลแต่ละตัวมาแสดงผลหรืออ่านค่า</td>
+          </tr>
+          <tr>
+            <td><code>for i in range(len(routines)):</code></td>
+            <td>ได้ตัวเลขตัวชี้ตำแหน่ง <code>0</code> ถึง <code>6</code></td>
+            <td>เมื่อต้องการทราบหมายเลขลำดับหรือแก้ไขค่าในลิสต์ตามตำแหน่ง</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 5: Interactive Game -->
+    <section id="sec-game" class="card">
+      <span class="section-tag teal">กิจกรรมสรุปบทเรียน</span>
+      <h2>เกมภารกิจวนซ้ำกิจวัตรประจำวัน</h2>
+      <p>ตอบคำถามจำนวน 8 ข้อ เพื่อทดสอบความเข้าใจเรื่องการทำงานของคำสั่งวนซ้ำ <code>for</code> และ <code>range</code></p>
+
+      <div class="interactive-panel">
+        <div class="game-header">
+          <div class="score-pills">
+            <span class="pill" id="q-counter">ข้อที่ 1 จาก 8</span>
+            <span class="pill" id="score-pill">คะแนน 0</span>
+            <span class="pill" id="streak-pill">ตอบถูกต่อเนื่อง 0</span>
+          </div>
+          <button class="btn btn-soft" onclick="startGame()">เริ่มเกมใหม่</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="game-progress"></div>
+        </div>
+
+        <div id="game-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    สื่อการสอนวิทยาการคำนวณระดับชั้นประถมศึกษาปีที่ 6 เรื่องการวนซ้ำด้วยคำสั่ง for
+  </footer>
+
+  <script>
+    // ---------- Section 2: Routine Loop Stepper ----------
+    const routines = [
+      { name: "ตื่นนอน", emoji: "⏰" },
+      { name: "อาบน้ำ", emoji: "🚿" },
+      { name: "กินข้าว", emoji: "🍚" },
+      { name: "มาโรงเรียน", emoji: "🏫" },
+      { name: "กลับบ้าน", emoji: "🏠" },
+      { name: "อ่านหนังสือ", emoji: "📖" },
+      { name: "เข้านอน", emoji: "😴" }
+    ];
+
+    let stepPtr = -1;
+    let routineLogs = [];
+
+    function renderRoutines() {
+      const container = document.getElementById("routine-slots");
+      container.innerHTML = "";
+      routines.forEach((item, idx) => {
+        const box = document.createElement("div");
+        let cls = "slot-box";
+        if (idx === stepPtr) cls += " active";
+        else if (idx < stepPtr) cls += " done";
+        box.className = cls;
+        box.innerHTML = `
+          <div class="slot-index">ลำดับ ${idx + 1}</div>
+          <div class="slot-emoji">${item.emoji}</div>
+          <div class="slot-val">${item.name}</div>
+        `;
+        container.appendChild(box);
+      });
+
+      const logHtml = routineLogs.length
+        ? routineLogs.map(line => `<div class="out">${line}</div>`).join("")
+        : `<div class="cmt">กดปุ่ม ทำรอบถัดไป เพื่อเริ่มวนซ้ำตั้งแต่กิจกรรมแรก</div>`;
+
+      document.getElementById("routine-console").innerHTML =
+        `<div><span class="kw">for</span> activity <span class="kw">in</span> routines:</div>` +
+        logHtml;
+    }
+
+    function stepRoutine() {
+      const fb = document.getElementById("routine-feedback");
+      if (stepPtr >= routines.length - 1) {
+        fb.className = "feedback-banner show ok";
+        fb.textContent = "วนซ้ำครบทั้ง 7 กิจกรรมในหนึ่งวันเรียบร้อยแล้ว";
+        return;
+      }
+
+      stepPtr += 1;
+      const cur = routines[stepPtr];
+      routineLogs.push(`รอบที่ ${stepPtr + 1} ตัวแปร activity = "${cur.name}" ${cur.emoji}`);
+      renderRoutines();
+
+      fb.className = "feedback-banner show info";
+      fb.textContent = `รอบที่ ${stepPtr + 1} กำลังทำกิจกรรม "${cur.name}"`;
+    }
+
+    function runAllRoutine() {
+      while (stepPtr < routines.length - 1) {
+        stepRoutine();
+      }
+    }
+
+    function resetRoutine() {
+      stepPtr = -1;
+      routineLogs = [];
+      renderRoutines();
+      document.getElementById("routine-feedback").className = "feedback-banner";
+    }
+
+    // ---------- Section 5: Interactive Game ----------
+    const questions = [
+      {
+        prompt: "กำหนดให้ routines = [\"ตื่นนอน\", \"อาบน้ำ\", \"กินข้าว\", \"มาโรงเรียน\", \"กลับบ้าน\", \"อ่านหนังสือ\", \"เข้านอน\"] คำสั่ง for activity in routines จะทำงานทั้งหมดกี่รอบ",
+        code: "for activity in routines:\n    print(activity)",
+        options: ["5 รอบ", "6 รอบ", "7 รอบ", "8 รอบ"],
+        answer: 2,
+        explain: "ลิสต์ routines มีสมาชิกทั้งหมด 7 ตัว จึงวนซ้ำทั้งหมด 7 รอบ"
+      },
+      {
+        prompt: "จากโค้ดในข้อที่ผ่านมา ในรอบแรกตัวแปร activity จะมีค่าเท่าใด",
+        code: "for activity in routines:\n    print(activity)",
+        options: ["\"ตื่นนอน\"", "\"อาบน้ำ\"", "\"เข้านอน\"", "0"],
+        answer: 0,
+        explain: "การวนซ้ำเริ่มจากสมาชิกตัวแรกในลิสต์เสมอ ซึ่งก็คือ \"ตื่นนอน\""
+      },
+      {
+        prompt: "ในรอบสุดท้ายของการวนซ้ำ ตัวแปร activity จะมีค่าเท่าใด",
+        code: "for activity in routines:\n    print(activity)",
+        options: ["\"อ่านหนังสือ\"", "\"เข้านอน\"", "\"ตื่นนอน\"", "6"],
+        answer: 1,
+        explain: "สมาชิกตัวสุดท้ายของลิสต์ routines คือ \"เข้านอน\""
+      },
+      {
+        prompt: "คำสั่ง for i in range(5) จะสร้างตัวเลขใดออกมาบ้าง",
+        code: "for i in range(5):\n    print(i)",
+        options: [
+          "1 2 3 4 5",
+          "0 1 2 3 4",
+          "0 1 2 3 4 5",
+          "1 2 3 4"
+        ],
+        answer: 1,
+        explain: "คำสั่ง range(5) เริ่มนับจาก 0 และหยุดก่อนถึง 5 จึงได้ 0 1 2 3 4"
+      },
+      {
+        prompt: "หากต้องการพิมพ์คำว่า \"อ่านหนังสือ\" ซ้ำ 3 ครั้ง ต้องใช้คำสั่งใด",
+        code: "for i in range( ? ):\n    print(\"อ่านหนังสือ\")",
+        options: ["range(2)", "range(3)", "range(4)", "range(0)"],
+        answer: 1,
+        explain: "range(3) วนซ้ำ 3 รอบ (0 1 2) จึงพิมพ์ข้อความออกมา 3 ครั้ง"
+      },
+      {
+        prompt: "กำหนดให้ morning = [\"ตื่นนอน\", \"อาบน้ำ\", \"กินข้าว\"] ผลลัพธ์จากโค้ดนี้คือข้อใด",
+        code: "morning = [\"ตื่นนอน\", \"อาบน้ำ\", \"กินข้าว\"]\nfor i in range(len(morning)):\n    print(i + 1, morning[i])",
+        options: [
+          "0 ตื่นนอน / 1 อาบน้ำ / 2 กินข้าว",
+          "1 ตื่นนอน / 2 อาบน้ำ / 3 กินข้าว",
+          "1 อาบน้ำ / 2 กินข้าว",
+          "เกิดข้อผิดพลาด"
+        ],
+        answer: 1,
+        explain: "i มีค่า 0 1 2 ดังนั้น i + 1 จึงเป็น 1 2 3 คู่กับกิจกรรมแต่ละตัว"
+      },
+      {
+        prompt: "โค้ดต่อไปนี้พิมพ์คำว่า \"สวัสดี\" ทั้งหมดกี่ครั้ง",
+        code: "days = [\"จันทร์\", \"อังคาร\", \"พุธ\", \"พฤหัสบดี\", \"ศุกร์\"]\nfor d in days:\n    print(\"สวัสดี\")",
+        options: ["1 ครั้ง", "4 ครั้ง", "5 ครั้ง", "6 ครั้ง"],
+        answer: 2,
+        explain: "ลิสต์ days มี 5 วัน จึงวนซ้ำพิมพ์คำว่า \"สวัสดี\" ทั้งหมด 5 ครั้ง"
+      },
+      {
+        prompt: "หากต้องการตรวจสอบทีละตัวอักษรในคำว่า \"SCHOOL\" ด้วยคำสั่งวนซ้ำ ควรเขียนอย่างไร",
+        code: "word = \"SCHOOL\"",
+        options: [
+          "for ch in word:\n    print(ch)",
+          "for ch in range(word):\n    print(ch)",
+          "if ch in word:\n    print(ch)",
+          "print(for word)"
+        ],
+        answer: 0,
+        explain: "คำสั่ง for ch in word สามารถดึงตัวอักษรทีละตัวจากข้อความมาแสดงผลได้เช่นเดียวกับลิสต์"
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    function startGame() {
+      qIndex = 0;
+      score = 0;
+      streak = 0;
+      answered = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      document.getElementById("q-counter").textContent = `ข้อที่ ${Math.min(qIndex + 1, questions.length)} จาก ${questions.length}`;
+      document.getElementById("score-pill").textContent = `คะแนน ${score}`;
+      document.getElementById("streak-pill").textContent = `ตอบถูกต่อเนื่อง ${streak}`;
+      document.getElementById("game-progress").style.width = `${(qIndex / questions.length) * 100}%`;
+
+      const body = document.getElementById("game-body");
+      if (qIndex >= questions.length) {
+        document.getElementById("q-counter").textContent = "จบเกมแล้ว";
+        document.getElementById("game-progress").style.width = "100%";
+        let msg = "แนะนำให้ทบทวนบทที่ 2 และ 3 แล้วลองเล่นอีกครั้ง";
+        if (score === questions.length) msg = "ยอดเยี่ยม ตอบถูกครบทุกข้อ";
+        else if (score >= 6) msg = "ทำได้ดีมาก เข้าใจการทำงานของคำสั่งวนซ้ำอย่างชัดเจน";
+        body.innerHTML = `
+          <div class="game-summary">
+            <h3>สรุปผลคะแนน</h3>
+            <div class="big-score">${score} / ${questions.length}</div>
+            <p>${msg}</p>
+            <div class="controls-row">
+              <button class="btn btn-primary" onclick="startGame()">เล่นอีกครั้ง</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = questions[qIndex];
+      const optionsHtml = q.options.map((opt, idx) =>
+        `<button class="option-btn code-font" id="opt-${idx}" onclick="checkAnswer(${idx})">${opt}</button>`
+      ).join("");
+
+      body.innerHTML = `
+        <div class="game-question">${q.prompt}</div>
+        <pre class="code-console code-font" style="margin-top:0;">${q.code}</pre>
+        <div class="game-options">${optionsHtml}</div>
+        <div id="game-feedback" class="feedback-banner"></div>
+        <div class="controls-row" id="next-btn-wrap" style="display:none;">
+          <button class="btn btn-primary" onclick="nextQuestion()">ข้อถัดไป</button>
+        </div>
+      `;
+    }
+
+    function checkAnswer(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = questions[qIndex];
+      const fb = document.getElementById("game-feedback");
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === chosen) btn.classList.add("wrong");
+      });
+
+      if (chosen === q.answer) {
+        score += 1;
+        streak += 1;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = `ถูกต้อง ${q.explain}`;
+      } else {
+        streak = 0;
+        fb.className = "feedback-banner show bad";
+        fb.textContent = `ยังไม่ถูกต้อง ${q.explain}`;
+      }
+
+      document.getElementById("score-pill").textContent = `คะแนน ${score}`;
+      document.getElementById("streak-pill").textContent = `ตอบถูกต่อเนื่อง ${streak}`;
+      document.getElementById("next-btn-wrap").style.display = "flex";
+    }
+
+    function nextQuestion() {
+      qIndex += 1;
+      answered = false;
+      renderQuestion();
+    }
+
+    // ---------- Copy Code Helper ----------
+    function copyColabCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).textContent;
+      const onSuccess = () => {
+        const original = btn.textContent;
+        btn.textContent = "คัดลอกแล้ว ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(onSuccess).catch(() => fallbackCopy(codeText, onSuccess));
+      } else {
+        fallbackCopy(codeText, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } finally {
+        document.body.removeChild(area);
+      }
+    }
+
+    // Initialize
+    renderRoutines();
+    startGame();
+  </script>
+</body>
+</html>
